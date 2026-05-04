@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sales Process Automation Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><div>SP</div><span><b>CareGrowth</b><small>Sales automation demo</small></span></div>
+      <nav>
+        <a class="active" href="#lead">Lead Profile</a>
+        <a href="#initial">Initial Call</a>
+        <a href="#assessment">Assessment Follow-up</a>
+        <a href="#activity">Activity</a>
+      </nav>
+      <div class="side-card">
+        <small>Demo triggers</small>
+        <strong>Assessment booked</strong>
+        <strong>Client not closed</strong>
+        <p>Automates personalized email + text follow-up by lead source.</p>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">Sales workflow</p>
+          <h1>Initial Call + Assessment Follow-up</h1>
+          <p class="sub">Personalized email/text sequences that confirm appointments, share review links, and follow up after assessments that don’t close.</p>
+        </div>
+        <div class="header-actions">
+          <button id="triggerBooked">Trigger: Assessment Booked</button>
+          <button class="secondary" id="triggerNotClosed">Trigger: Client Not Closed</button>
+        </div>
+      </header>
+
+      <section class="metrics">
+        <article><span>Open leads</span><b>12</b><small>Need sales follow-up</small></article>
+        <article><span>Booked assessments</span><b id="bookedCount">0</b><small>Confirmation workflow</small></article>
+        <article><span>Not closed</span><b id="notClosedCount">0</b><small>Nurture campaign</small></article>
+        <article><span>Projected close lift</span><b>18%</b><small>Demo target</small></article>
+      </section>
+
+      <section class="layout">
+        <div class="panel" id="lead">
+          <div class="panel-head">
+            <div><p class="eyebrow">Lead profile</p><h2>Client / family details</h2></div>
+            <select id="leadSelect"></select>
+          </div>
+          <div id="leadCard"></div>
+        </div>
+
+        <div class="panel" id="initial">
+          <p class="eyebrow">Initial call workflow</p>
+          <h2>Assessment booked confirmation</h2>
+          <div class="workflow-step active"><b>1. Assessment booked</b><p>Trigger fires after assessment appointment is processed.</p></div>
+          <div class="workflow-step"><b>2. Personalize message</b><p>Uses notes from initial call: urgency, care needs, family concerns, and lead source.</p></div>
+          <div class="workflow-step"><b>3. Send email + text</b><p>Confirms appointment and includes review sites + paid referral link based on the avenue the lead came from.</p></div>
+          <div class="button-row"><button id="sendInitial">Send confirmation email + text</button></div>
+        </div>
+      </section>
+
+      <section class="layout lower">
+        <div class="panel compose">
+          <div class="panel-head">
+            <div><p class="eyebrow">Message preview</p><h2 id="previewTitle">Personalized outbound</h2></div>
+            <select id="channelSelect"><option>Email</option><option>Text</option></select>
+          </div>
+          <textarea id="messagePreview"></textarea>
+          <p class="hint">Demo only: this previews the communication. A real build would send through email/SMS integrations after approval.</p>
+        </div>
+
+        <div class="panel" id="assessment">
+          <p class="eyebrow">Assessment workflow</p>
+          <h2>Client not closed follow-up</h2>
+          <div class="campaign-card">
+            <b>Email campaign</b>
+            <p>Professional follow-up sequence personalized from assessment findings.</p>
+            <span>Day 0: Thank you + recap</span>
+            <span>Day 2: Care plan benefits</span>
+            <span>Day 5: Reviews + Yelp + referral page</span>
+          </div>
+          <div class="button-row"><button id="sendAssessment">Start follow-up campaign</button></div>
+        </div>
+      </section>
+
+      <section class="panel activity" id="activity">
+        <p class="eyebrow">Rep activity</p>
+        <h2>Automation log</h2>
+        <div id="activityLog"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
